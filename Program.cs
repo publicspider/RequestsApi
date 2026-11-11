@@ -12,7 +12,24 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite("Data Source=requests.db"));
+
+builder.Services.AddCors(options =>
+{
+   options.AddPolicy("AllowAll", policy =>
+   {
+       policy.AllowAnyOrigin()
+             .AllowAnyMethod()
+             .AllowAnyHeader();
+   });
+});
 var app = builder.Build();
+
+
+
+app.UseCors("AllowAll");
+app.MapControllers();
+
+app.Run();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
