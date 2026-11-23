@@ -482,3 +482,5 @@ $RECYCLE.BIN/
 *.swp
 
 *requests.db
+*requests.db-shm
+*requests.db-wal
