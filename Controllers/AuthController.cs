@@ -25,6 +25,8 @@ public class AuthController : ControllerBase
         }
         await _db.Users.AnyAsync(u => u.Email == request.Email);
         Conflict("...");
+        BCrypt.Net.BCrypt.HashPassword(request.Password);
+        new User { Email = ..., PasswordHash = ... };
 
     }
 }
