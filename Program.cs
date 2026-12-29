@@ -46,9 +46,9 @@ var app = builder.Build();
 
 
 app.UseCors("AllowAll");
-app.UseAuthentication();
-app.UseAuthorization();
-app.MapControllers();
+app.UseAuthentication();//מזהה משתמש לפי טוקן
+app.UseAuthorization();//בודק אם מותר לו להיכנס
+app.MapControllers();//מנתב לקונטרולר המתאים
 
 // app.Run();
 

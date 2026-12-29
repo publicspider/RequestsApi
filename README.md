@@ -4,20 +4,15 @@ A REST API for managing user requests, built with **ASP.NET Core (.NET 10)**,
 Entity Framework Core and SQLite. It is a learning project where I am building
 a backend step by step: CRUD, persistence, authentication and authorization.
 
-## Status
+## Current Status
 
-- [x] CRUD for requests (create, read, update status, delete)
-- [x] Persistence with Entity Framework Core + SQLite (data survives restarts)
-- [x] Async/await and dependency injection throughout
-- [x] CORS configuration for a future frontend
-- [ ] User registration with BCrypt password hashing (in progress)
-- [ ] Login and JWT token creation
-- [ ] `[Authorize]` and roles (User / Admin)
-- [ ] Link each request to the user who created it
-- [ ] React client
-- [ ] Docker / Docker Compose
-- [ ] GitHub Actions CI (build on every push)
+- **CRUD & Persistence:** Implemented with ASP.NET Core (.NET 10), Entity Framework Core, and SQLite.
+- **Authentication & Authorization:** `Register` and `Login` implemented with BCrypt password hashing and JWT bearer tokens (`Jwt:Key` stored in `user-secrets`). `/api/requests` endpoints are protected with `[Authorize]`.
 
+### Planned Improvements
+- Associate each request (`RequestItem`) with a `UserId` and enforce ownership / role-based access (`Admin`).
+- Introduce request DTOs, input validation, and an enum for request statuses.
+- Update API usage examples to include `Authorization: Bearer <token>`.
 ## Tech stack
 
 | Area | Technology |
