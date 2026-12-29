@@ -51,7 +51,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
-app.Run();
+// app.Run();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
