@@ -70,7 +70,8 @@ public class AuthController : ControllerBase
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()), // מזהה המשתמש
-            new Claim(ClaimTypes.Email, user.Email)                // אימייל המשתמש
+            new Claim(ClaimTypes.Email, user.Email), // אימייל המשתמש
+            new Claim(ClaimTypes.Role, user.Role)        //תפקיד       
         };
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));//יצירת מפתח תתימה
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

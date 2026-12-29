@@ -2,11 +2,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RequestsApi.Data;
 using RequestsApi.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RequestsApi.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class RequestsController : ControllerBase
 {
     private readonly AppDbContext _db;
